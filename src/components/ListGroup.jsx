@@ -1,26 +1,26 @@
+import { useContext } from "react"
+import Listitem from "./Listitem"
+import TodoContext from "../context/TodoContext"
 
-import ListItem from "./ListItem"
+const ListGroup = () => {
 
-const ListGroup = ({ todos, clearAllTodo, removeTodo , editTodo  }) => {
+   const { todos, dispatch } = useContext(TodoContext)
 
+   return (
+      <>
+         <button onClick={() => dispatch({ type: "REMOVE_ALL" })} className="my-4 bg-red-500 hover:bg-red-600 cursor-pointer text-white font-bold p-2 w-1/4">Clear </button>
+         <ul className="my-4 ">
+            {
+               todos.map((todo) => {
+                  return (
+                     <Listitem key={todo.id} todo={todo} />
+                  )
+               })
+            }
+         </ul>
+      </>
 
-    return (
-        <>
-            <button onClick={clearAllTodo} className="my-4 bg-red-500 hover:bg-red-600 cursor-pointer text-white font-bold p-2 w-1/2">Clear</button>
-            <ul className="my-4 ">
-                {
-                    todos.map((todos) => {
-                        return (
-                            <ListItem key={todos.id} todos={todos} removeTodo={removeTodo} editTodo={editTodo}/>
-                        )
-                    })
-                }
-
-            </ul>
-
-        </>
-    )
+   )
 }
-
 
 export default ListGroup
